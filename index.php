@@ -1,10 +1,10 @@
 <?php
 require_once 'includes/auth.php';
 
-// Բոլոր նորությունները՝ նորից հին, հեղինակի անունով։
+// all news with author, ordered by created_at descending
 $news = findAllNewsWithAuthorOrderByCreatedAtDesc($pdo);
 
-// Կարճ նախադիտում՝ առաջին 200 նիշը։
+// preview by 200 characters
 function excerpt($text, $length = 200)
 {
     if (mb_strlen($text) <= $length) {

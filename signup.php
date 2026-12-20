@@ -1,7 +1,7 @@
 <?php
 require_once 'includes/auth.php';
 
-// Մուտք եղած օգտատերը գրանցման կարիք չունի։
+// logged-in users should not access the signup page
 if (isLoggedIn()) {
     header('Location: index.php');
     exit;
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $passwordConfirm = $_POST['password_confirm'] ?? '';
 
-    // Սերվերային ստուգում (JS-ի ստուգումը կարելի է շրջանցել, սա՝ ոչ)։
+    // backend validation
     if (!preg_match('/^[A-Za-z0-9_]{3,50}$/', $username)) {
         $errors[] = 'Օգտանունը պետք է պարունակի միայն լատինատառեր, թվեր և _ նշանը, 3-50 նիշ։';
     }
@@ -33,10 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
-        // Գաղտնաբառը հեշավորվում է saveUser()-ի ներսում։
+        // save the new user and get the user ID
         $userId = saveUser($pdo, $username, $password);
 
-        // Գրանցվելուց հետո միանգամից մուտք ենք գործում։
+        // log the user in by setting session variables
         session_regenerate_id(true);
         $_SESSION['user_id'] = $userId;
         $_SESSION['username'] = $username;
